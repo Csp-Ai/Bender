@@ -81,3 +81,12 @@ test("BTC and SPY API functions are not shadowed by gateway rewrites", () => {
   assert.equal(vercel.buildCommand, "npm test");
   assert.equal(vercel.outputDirectory, ".");
 });
+
+
+test("OCR worker and language assets route through the mounted ResearchBets base path", () => {
+  const vercel = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "vercel.json"), "utf8"));
+  const route = vercel.rewrites.find((entry) => entry.source === "/ocr-assets/:path*");
+  assert.ok(route, "same-origin OCR asset route exists");
+  assert.equal(new URL(route.destination).pathname, "/research-bets/ocr-assets/:path*");
+  assert.equal(new URL(route.destination).origin, "https://research-bets-bender.vercel.app");
+});
