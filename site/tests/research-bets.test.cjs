@@ -57,7 +57,7 @@ test("Bender hosts ResearchBets as a same-origin multi-zone route", () => {
   const site = path.join(__dirname, "..");
   const home = fs.readFileSync(path.join(site, "index.html"), "utf8");
   const vercel = JSON.parse(fs.readFileSync(path.join(site, "vercel.json"), "utf8"));
-  assert.ok(home.includes('href="/research-bets/">ResearchBets</a>'));
+  assert.ok(home.includes('href="/research-bets">ResearchBets</a>'));
   assert.equal(fs.existsSync(path.join(site, "research-bets/index.html")), false);
   const rewrites = vercel.rewrites || [];
   assert.equal(rewrites[0].source, "/research-bets");
@@ -89,4 +89,14 @@ test("OCR worker and language assets route through the mounted ResearchBets base
   assert.ok(route, "same-origin OCR asset route exists");
   assert.equal(new URL(route.destination).pathname, "/research-bets/ocr-assets/:path*");
   assert.equal(new URL(route.destination).origin, "https://research-bets-bender.vercel.app");
+});
+
+
+test("all three ResearchBets navigation links target the canonical route and old slashes redirect", () => {
+  const site = path.join(__dirname, "..");
+  const home = fs.readFileSync(path.join(site, "index.html"), "utf8");
+  const config = JSON.parse(fs.readFileSync(path.join(site, "vercel.json"), "utf8"));
+  assert.equal((home.match(/href="\/research-bets"/g) || []).length, 3);
+  assert.ok(!home.includes('href="/research-bets/"'));
+  assert.equal(config.trailingSlash, false);
 });

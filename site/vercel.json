@@ -315,5 +315,6 @@
       "source": "/ocr-assets/:path*",
       "destination": "https://research-bets-bender.vercel.app/research-bets/ocr-assets/:path*"
     }
-  ]
+  ],
+  "trailingSlash": false
 }
