@@ -20,3 +20,11 @@ Test scripts assert on the DOM. The API payloads are deterministic fixtures, *no
 The layout script can write an optional debug screenshot to `/tmp/bender-375.png`. Any test failure exits nonzero. A failed browser installation or missing system library is an environment limitation, not proof the site passed.
 
 These checks are **not** a sustained concurrency/load test. For market feed capacity or provider rate limits, use explicit rate-limited staging tests and provider permissions rather than hammering third-party APIs.
+
+## Public release smoke check
+
+From the repository root, run `node site/qa/release-smoke.cjs [deployment URL]`.
+The check makes one bounded, read-only pass over the real release routes and
+evidence endpoints. It has no external package dependency. A degraded provider
+or failed contract returns a nonzero exit. It is not a browser or device test;
+use [release acceptance](../../docs/RELEASE_ACCEPTANCE.md) for sign-off.
