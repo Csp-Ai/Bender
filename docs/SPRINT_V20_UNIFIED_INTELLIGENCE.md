@@ -31,3 +31,5 @@ No new tickers, autonomous execution, unrelated sports features, new apps, dupli
 ## Change log
 
 - Dec 3: establish product constitution, neutral parent homepage, market route, compatible market query selection and navigation tests. Deployment and full QA are separate gates.
+
+- Dec 3 verification: dashboard commit `344e4ffb4bf1aef97cf15a55e0661f30683bb1ae` deployed as READY preview `dpl_2ERDDF5pbuoU9QpdbKuRnaXc62QK` (https://bender-lwwk7si92-christopher-s-ponces-projects.vercel.app). HTTP 200 for root (3 cards, no chart), both market workspace routes, ResearchBets, stylesheet and market-entry script. Preview BTC 5m and SPY 15m candle endpoints returned 720 and 535 bars respectively. Production left on previous known-good release. Updated sports contributor instructions in ResearchBets commit `484f27a66cf827bb8efe0c20af43c6f7093a6b5b`. Full browser, Python, sports and branch consolidation gates remain open.
