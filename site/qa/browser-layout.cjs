@@ -60,6 +60,10 @@ async function main(){
   });
   try{
    await page.goto(base,{waitUntil:"domcontentloaded",timeout:12000});
+   assert.equal(await page.locator(".platform-card").count(),3);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"home horizontal overflow");
+   await page.locator(".platform-card").first().click();
+   assert.ok(new URL(page.url()).pathname.endsWith("/markets.html"));
    await page.waitForFunction(()=>document.querySelector("#bias")?.textContent.includes("LEANING")||document.querySelector("#bias")?.textContent.includes("MIXED"),{timeout:10000});
    await page.waitForFunction(()=>document.querySelector("#poly-target")?.textContent.includes("$"),{timeout:10000});
    const first=await page.evaluate(()=>({

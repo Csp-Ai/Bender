@@ -1,5 +1,8 @@
 # Bender roadmap
 
+**Current sprint:** [v2.0 Unified Intelligence](SPRINT_V20_UNIFIED_INTELLIGENCE.md). All decisions are governed by the [North Star](NORTH_STAR.md). The sections below preserve the historical sprint record; checked items indicate implementation at that time, not current end-to-end validation. Use the active ledger for pending work, release status and priorities.
+
+
 ## Shipped
 - [x] BTC/USD live 5-minute and 15-minute chart checks using completed Kraken candles
 - [x] Plain-English analysis and 8-factor directional rule score

@@ -1,4 +1,8 @@
-# Bender  -  chart check (web)
+# Bender web platform
+
+See [North Star](../docs/NORTH_STAR.md) and [active sprint](../docs/SPRINT_V20_UNIFIED_INTELLIGENCE.md). The root dashboard is the parent. BTC/SPY use `/markets.html?market=BTC` or `/markets.html?market=SPY`; sports stays mounted at `/research-bets`. SPY currently uses public Yahoo Finance data with optional authenticated Alpaca fallback. Older notes below are historical; do not infer current deployment status from them.
+
+## Historical chart workspace setup
 
 Bender is a friendly, read-only chart analysis website built by Chris and Omar using experience from Chris’s Gifali work. Focus: **Bitcoin (BTC/USD)** and **SPY (S&P 500 ETF)** only.
 

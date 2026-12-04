@@ -1,25 +1,24 @@
-# Bender  -  Goated at reading charts
+# Bender | Decision Intelligence
 
-A human-friendly chart-checking project for **BTC** and **SPY**, built by Chris and Omar. Chris contributes AI/trading product experience from the Gifali system; Omar helps shape what traders need to understand quickly.
+Built by Chris × Omar. **Bender transforms complex, fragmented information into actionable, evidence-backed intelligence that people can understand.**
 
-**Website:** https://bender-one-nu.vercel.app
+**Website:** https://bender-one-nu.vercel.app/
 
-The website in [site/](site/) shows 5-minute or 15-minute chart candles, an explainable trend read, key chart levels and plain-English explanations. It uses live read-only Kraken data for BTC; SPY support uses optional authenticated Alpaca IEX stock bars, which are unavailable until configured. A practice mode uses explicitly fake data.
+Bender is the parent platform: Bitcoin and SPY market intelligence, plus ResearchBets sports research. Three peer capabilities, one public domain. Read the [North Star](docs/NORTH_STAR.md) and [active v2.0 sprint ledger](docs/SPRINT_V20_UNIFIED_INTELLIGENCE.md) first.
 
-**The chart timeframe is not a 5-minute/15-minute prediction.** Bender tracks verified read-only Polymarket US BTC contract metadata and separately checks indicative quotes. Chart scores are not market odds or independent forecasts. Nothing here has a demonstrated predictive edge and Bender places no orders.
+## Architecture
+- `site/index.html`: neutral parent dashboard.
+- `site/markets.html`: existing BTC/SPY chart workspace, 5m/15m completed candles, eight-factor alignment and Polymarket US BTC contract research.
+- `/research-bets`: same-origin mount of the canonical [ResearchBets repository](https://github.com/Csp-Ai/ResearchBets), not a redirect or duplicate engine.
+- `research/`: historical research, archive integrity and evaluation utilities. `app.py` and `bender/`: independent legacy Python chart prototype.
 
-See [Website setup](site/README.md), [Product brief](docs/PRODUCT.md), and [Roadmap](docs/ROADMAP.md).
+BTC uses Kraken candles; SPY uses Yahoo Finance public chart data with optional Alpaca IEX fallback. SPY data can be delayed or market-closed. Official BRTI requires licensed access; spot is not the settlement reference. Chart scores are not probabilities or verified forecasts. No orders, automated wagers, or demonstrated profitable edge.
 
-## Research prototype
-
-The existing Python Streamlit chart prototype remains under `app.py` and `bender/` for independent experimentation; its older ETH/SOL configurations are legacy and not part of the current website product scope.
-
+## Development
 ```bash
-pip install -r requirements.txt
-streamlit run app.py
+cd site && npm test
+# from repository root:
 python -m unittest discover -s tests -v
 ```
 
-## v0.9 review branch — not yet production
-
-The `sprint-v0-9-research-foundation` branch adds separate contract and quote APIs, clear quote freshness/availability states, historical metadata collectors, a coverage report, and conservative evaluation/journal schemas. See [Historical data audit](docs/HISTORICAL_DATA_AUDIT.md) and [Research quick start](research/README.md). Historical completeness, outcome accuracy, model calibration and profitable execution have **not** been established. Deployment remains subject to tests and review.
+See [Website setup](site/README.md), [Product brief](docs/PRODUCT.md), [Roadmap](docs/ROADMAP.md), [Historical audit](docs/HISTORICAL_DATA_AUDIT.md) and [CI runner diagnosis](docs/CI_RUNNER_DIAGNOSIS.md). Production can be ahead of main; the sprint ledger tracks the release baseline and unfinished gates. Do not treat deployment success as proof of full end-to-end correctness.

@@ -31,7 +31,7 @@ test("invalid prices and invalid EMA periods fail closed",()=>{
 });
 test("chart includes all four actual calculated lines, not legend only",()=>{
   const script=fs.readFileSync(path.join(__dirname,"../app.js"),"utf8");
-  const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
+  const html=fs.readFileSync(path.join(__dirname,"../markets.html"),"utf8");
   assert.match(script,/e200=emaSeries\(c,200\)/);
   assert.match(script,/return \{score,bias,votes,support,resistance,rsi,e9,e20,e50,e200/);
   assert.match(script,/\[a\.e200,colors\.ema200\]/);

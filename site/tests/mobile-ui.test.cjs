@@ -71,7 +71,7 @@ test("mobile navigation exposes Live, Chart, Past Reads with accessible active l
   assert.equal(ui.links[0].getAttribute("aria-current"),null);
 });
 test("HTML retains live selectors and just one primary BTC handoff",()=>{
-  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  const html=fs.readFileSync(path.join(root,"markets.html"),"utf8");
   const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
   const contract=fs.readFileSync(path.join(root,"polymarket.js"),"utf8");
   const css=fs.readFileSync(path.join(root,"styles.css"),"utf8");
