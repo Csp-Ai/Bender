@@ -1,0 +1,7 @@
+# Bender Intelligence Engine v1
+
+Deterministic evidence reasoning, not a connected LLM. The shared pure library accepts versioned evidence from chart, schedule, extraction and ticket context adapters, produces source-attributed observations and explicit gaps, and never creates probabilities, verified outcomes or execution recommendations. Unknown schema, invalid/future source times and unavailable inputs fail closed. User review is not provider verification. No external model credential or new provider integration is needed.
+
+The parent Evidence Brief at /intelligence.html lets users check BTC, SPY or sports schedule on demand via existing same-origin APIs. It is a secondary research tool, not a fourth workspace. It performs no calls on page load, stores no ticket data and uses textContent for rendering. Extraction/context reasoning is implemented and fixture-tested but not yet wired to the interactive ticket workflow. No duplication of existing chart or sports engines.
+
+Acceptance: existing Node tests, new fail-closed reasoning cases, preview routes, source data and degraded-state checks. Full browser and mobile acceptance remain separate. Next: integrate evidence summaries into existing workspaces, validate ticket POST flow, introduce explicitly configured server-side model with evidence-bounded outputs and citations, and retain deterministic fallback. No AI claims before model integration is verified.
