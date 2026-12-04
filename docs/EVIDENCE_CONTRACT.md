@@ -8,7 +8,7 @@ Existing `GET /api/candles` includes an additive `evidence` object. No additiona
 
 ## Planned additional adapters
 
-Use separate kinds for verified contract metadata, point-in-time executable quotes, settlement reference/outcome, sports event/market and contextual evidence. Each must identify its own source, scope, observation and retrieval timestamps, validity window and missing evidence. Never treat spot candles, a structural risk score, or simulated data as a verified outcome or probability. Do not flatten venue or market identity. Sports adapter remains pending, not a duplicate engine.
+Use separate kinds for verified contract metadata, point-in-time executable quotes, settlement reference/outcome, sports event/market and contextual evidence. Each must identify its own source, scope, observation and retrieval timestamps, validity window and missing evidence. Never treat spot candles, a structural risk score, or simulated data as a verified outcome or probability. Do not flatten venue or market identity. Sports schedule, extraction and ticket-context adapters are implemented below; verified market terms, settlement and other context types remain pending.
 
 ## Historical coverage
 
@@ -16,4 +16,8 @@ The existing hash-verified contract collector remains the canonical tool. A boun
 
 ## Acceptance and rollback
 
-Pure adapter tests cover BTC gaps, SPY session gaps, invalid timestamps, unknown sources, and unaligned windows. Existing chart regression suite must pass. Historical fixture checks verify partial and missing date reporting. No new network calls. Roll back by retaining the previous production deployment; no data migration. Real historical collection, venue-specific resolution verification, licensed BRTI and point-in-time quotes, SPY exchange calendar and shared sports adapter remain open.
+Pure adapter tests cover BTC gaps, SPY session gaps, invalid timestamps, unknown sources, and unaligned windows. Existing chart regression suite must pass. Historical fixture checks verify partial and missing date reporting. No new network calls. Roll back by retaining the previous production deployment; no data migration. Real historical collection, venue-specific resolution verification, licensed BRTI and point-in-time quotes, SPY exchange calendar and additional verified sports evidence types remain open.
+
+## Sports evidence adapters (December 3, 2026)
+
+ResearchBets commit `547382353b1162f3697fcf5dc635636581c49b87` adds schemaVersion 1 envelopes to `/api/sports/slate`, `/api/slips/parseText` and `/api/run/ticket-evidence` within the mounted sports zone. Provider listings are observations, not scores or outcomes; a zero listing is distinct from an unavailable listing. Extraction is always unreviewed. Ticket context retains unavailable per-leg observations, rejects future retrieval timestamps for evidence labels, marks stale injury reports, and does not infer confirmation. Existing payloads remain compatible. No additional provider calls or raw provider URLs in the envelope. This does not create a unified AI or verified sportsbook terms. Typecheck and 784/784 tests passed on Node 24. Mounted deployment `dpl_9Buj5LA5KNQGVL6NkPnpsJ7adfug` READY and same-origin live schedule verified. POST endpoints tested in code, not independently exercised through the live browser. Prior mounted deployment `dpl_8GqHTmWostmaviCeRGwYVGUGYDGP` retained for rollback.
