@@ -2,23 +2,29 @@
 
 Status: ACTIVE, December 3, 2026. Product direction approved by Chris. Read [North Star](NORTH_STAR.md) before any change.
 
-## Baseline and scope
-Production Bender v1.2: `5f4dd5df1cd2e0cf87423e0de9361e1f22ad62b3` (Vercel deployment `dpl_5zGPJFB3V1MBv73Sbb2mTjRYLxmx`). ResearchBets mounted v1.3 plus compact review: `0e906062cfd4b3364405f8e2dc047cd3afe6c10a` (integration deployment `dpl_8bhxKwS6oBmfHgqTdUbeRpyW9PGk`). Both are development branches, not merged main. Do not assume a green CI or complete mobile test.
+## Current release baseline
 
-| Priority | Deliverable | Status / acceptance |
+Checked Dec 4, 2026 UTC. The [public Bender dashboard](https://bender-one-nu.vercel.app/) is a working beta, not a completed v2.0 release.
+
+| Serving Bender | Commit (also on main at check) | Vercel deployment | Prior rollback |
+| --- | --- | --- | --- |
+| Bender parent and market workspaces | `5c39fd534b4b9844be96d5e4f3239f61d8057ed3` | `dpl_8dSGvxnE1t2VjqMHBfEjCqwJMGRJ` | `dpl_5zKwZeFowGXJVXHzwYHxdEZeUUx7` |
+| Mounted ResearchBets | `547382353b1162f3697fcf5dc635581c49b87` | `dpl_9Buj5LA5KNQGVL6NkPnpsJ7adfug` | `dpl_8GqHTmWostmaviCeRGwYVGUGYDGP` |
+
+Bender's public release and its main branch matched at the baseline check. The mounted sports deployment is separate from the standalone ResearchBets site. The original v1.x baselines below are historical.
+
+| Priority | Deliverable | Current status / next proof |
 | --- | --- | --- |
-| P0 | Product constitution and agent instructions | Implemented in this change |
-| P0 | Parent landing dashboard | Implemented in this change; root offers BTC, SPY, ResearchBets without an automatic redirect or provider requests |
-| P0 | Market workspace routing | Implemented in this change; same existing chart engine at /markets.html, explicit BTC/SPY selection, Home and sports access |
-| P0 | Universal navigation | In progress; verify all sports subpages have parent navigation and harmonize visual identity |
-| P0 | Release consolidation | Pending; Bender PRs #1, #2, #4, #5 are stacked; ResearchBets #349–#351 stacked, #347–#348 independent. Compare, resolve CI, merge in dependency order only after validation |
-| P0 | Full integration regression | Pending; test 320/375/390/768/1280px, iPhone Safari, stale/failed feeds, rapid market switching, screenshot 6-leg example, exact threshold semantics, session and review persistence |
-| P1 | BTC/SPY historical intelligence | Pending; verified US settlement archive, historical coverage and point-in-time quote provenance, reproducible evaluation, no look-ahead |
-| P1 | Shared evidence contracts | Pending; source, observed/retrieved time, scope, availability, evidence and uncertainty; do not flatten distinct market/contract semantics |
-| P1 | ResearchBets multimodal extraction | Pending; explicit image processing consent, server-side credential/configuration, schema validation, local OCR fallback, rate and cost limits, real-image regression |
-| P1 | Sports evidence coverage | Pending; validate historical stats, injuries, weather, event identity, source licensing, stale/unknown states; no fake live feed |
-| P2 | Conversational research | Pending; shared read-only research UX after validated data, citations and permission checks |
-| P2 | Evaluation and learning | Pending; permissioned history, calibrated out-of-sample performance, separate observations and verified results |
+| P0 | Product constitution and parent landing | Live. Bender owns Home; BTC, SPY and ResearchBets are peer destinations. |
+| P0 | Workspace routes and parent navigation | Live; route/HTML checks pass. Physical iPhone interactions and same-origin return from X-Ray are not signed off. |
+| P0 | Release consolidation and hosted CI | Both main refs match the live pair at baseline. Legacy drafts are not required for shipping already-integrated code. Review divergent sports #347/#348 separately. Hosted jobs did not start; do not mark CI green. |
+| P0 | Full integration regression | Open. Run [release acceptance](RELEASE_ACCEPTANCE.md), including iPhone Safari, stale/failed feeds, rapid switching, Polymarket handoff, redacted six-selection screenshot, threshold semantics and review persistence. |
+| P1 | BTC/SPY historical intelligence | Open. Evidence windows are live, but official settlements, point-in-time historical quote coverage, durable archive and validated backtest remain unproven. |
+| P1 | Shared evidence contracts and Evidence Brief | Chart and sports schedule evidence are live. On-demand brief is deterministic; ticket reasoning is not wired into live ticket review. |
+| P1 | ResearchBets extraction and sports evidence | Local OCR/review and evidence adapters exist. Real iPhone path, exact market terms and expanded evidence coverage still need validation. Keep screenshots local by default; external vision remains out of scope for this pass. |
+| P2 | Conversational research and learning | Deferred until release gates and evidence coverage are established. No connected model or calibrated forecasts claimed. |
+
+Baseline verification: 91 JavaScript and 31 Python tests passed on the deployed Bender commit. BTC and SPY returned provider evidence on both 5m and 15m. NFL schedule returned a truthful unavailable response once and succeeded on retry; availability needs observation, not a claim of root cause. Browser GETs do not close physical-device or hosted CI gates.
 
 ## Definition of done
 
@@ -49,3 +55,9 @@ No new tickers, autonomous execution, unrelated sports features, new apps, dupli
 - Dec 3: ResearchBets shared evidence adapter released on commit `547382353b1162f3697fcf5dc635636581c49b87`, main fast-forwarded. Node 24 typecheck and full Vitest run: 245 files, 784/784 tests passed. Mounted deployment `dpl_9Buj5LA5KNQGVL6NkPnpsJ7adfug` READY, previous `dpl_8GqHTmWostmaviCeRGwYVGUGYDGP` retained. Eight production GET routes returned HTTP 200 including BTC/SPY chart evidence and NFL schedule evidence schema v1; same-origin parent navigation remains. Extraction and per-leg context evidence added and unit-tested but live POST/browser path not independently verified. No extra provider calls. API-level shared standard spans three capabilities, not yet common AI runtime or visible evidence UI. Verified market terms, durable historical archive, CI, mobile acceptance and model calibration remain open. See EVIDENCE_CONTRACT.md.
 
 - Dec 3: deterministic Intelligence Engine v1 implemented with shared pure reasoning for chart, schedule, extraction and ticket context evidence. New secondary parent Evidence Brief uses existing GET endpoints only on user request. Ticket reasoning not yet connected to live ticket UI. No LLM, historical completeness or calibrated model claim. Preview tests and production release remain separate. See INTELLIGENCE_ENGINE.md.
+
+- Dec 4 UTC release-readiness pass: refreshed the baseline and added a repeatable 11-check live smoke script plus an iPhone sign-off checklist. The public baseline passed all 11 checks on this run; earlier transient NFL unavailability still stands. The candidate passed 94 JavaScript tests (including three new smoke-harness fixture tests) and 31 Python tests locally. Hosted Actions and physical iPhone sign-off remain open. No production routing or application behavior changed in this pass.
+
+- Dec 4 UTC browser verification: the release candidate passed 5/5 Chromium layout and interaction scenarios (320–1280 px) and 7/7 failure/recovery scenarios using mocked market feeds. This does not verify Apple Safari, the external app handoff, or the real screenshot-to-X-Ray path. Those remain open.
+
+- Dec 4 UTC sports journey verification: built ResearchBets `547382353b1162f3697fcf5dc635581c49b87` in mounted production mode locally and exercised it with the Bender parent at `5c39fd534b4b9844be96d5e4f3239f61d8057ed3`, using one origin and a 390 × 844 Chromium touch viewport. Home → ResearchBets → upload synthetic PNG → real browser OCR → local parser → confirm all → X-Ray → reload → Home passed. All six names, markets, directions, exact lines, and odds signs matched the fixture. X-Ray retained all six reviewed selections after reload, and visibly labeled independent source data unavailable with providers disabled. No original-image upload or wager-submission request was observed; the harness blocked external browser requests and all writes other than its local parsing request. 35 focused ResearchBets tests passed. This verifies the local browser path, not physical iPhone Safari, a real sportsbook ticket, live provider enrichment, or hosted Actions. Production was not modified.
