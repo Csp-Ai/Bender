@@ -1,4 +1,12 @@
-# Bender product brief  -  BTC + SPY
+# Bender product brief | Decision Intelligence
+
+> Product authority: [North Star](NORTH_STAR.md). Active execution: [v2.0 sprint](SPRINT_V20_UNIFIED_INTELLIGENCE.md). The following earlier market-specific brief is preserved as a historical design record, not a complete description of current production.
+
+## Parent product
+
+Bender is the neutral home of Bitcoin, SPY and ResearchBets. Each research workspace retains its own specialized engine and is reachable directly from the parent. Preserve all market functionality while building a consistent user experience. The sports module follows screenshot-first evidence-backed research with explicit verification and privacy controls.
+
+## Historical BTC/SPY product brief
 
 **Promise:** Chris and Omar built a chart reader that explains price action like a friend, while keeping real numbers, sources, and the technical checks transparent.
 

@@ -1,0 +1,33 @@
+# Bender v2.0 | Unified Intelligence sprint
+
+Status: ACTIVE, December 3, 2026. Product direction approved by Chris. Read [North Star](NORTH_STAR.md) before any change.
+
+## Baseline and scope
+Production Bender v1.2: `5f4dd5df1cd2e0cf87423e0de9361e1f22ad62b3` (Vercel deployment `dpl_5zGPJFB3V1MBv73Sbb2mTjRYLxmx`). ResearchBets mounted v1.3 plus compact review: `0e906062cfd4b3364405f8e2dc047cd3afe6c10a` (integration deployment `dpl_8bhxKwS6oBmfHgqTdUbeRpyW9PGk`). Both are development branches, not merged main. Do not assume a green CI or complete mobile test.
+
+| Priority | Deliverable | Status / acceptance |
+| --- | --- | --- |
+| P0 | Product constitution and agent instructions | Implemented in this change |
+| P0 | Parent landing dashboard | Implemented in this change; root offers BTC, SPY, ResearchBets without an automatic redirect or provider requests |
+| P0 | Market workspace routing | Implemented in this change; same existing chart engine at /markets.html, explicit BTC/SPY selection, Home and sports access |
+| P0 | Universal navigation | In progress; verify all sports subpages have parent navigation and harmonize visual identity |
+| P0 | Release consolidation | Pending; Bender PRs #1, #2, #4, #5 are stacked; ResearchBets #349–#351 stacked, #347–#348 independent. Compare, resolve CI, merge in dependency order only after validation |
+| P0 | Full integration regression | Pending; test 320/375/390/768/1280px, iPhone Safari, stale/failed feeds, rapid market switching, screenshot 6-leg example, exact threshold semantics, session and review persistence |
+| P1 | BTC/SPY historical intelligence | Pending; verified US settlement archive, historical coverage and point-in-time quote provenance, reproducible evaluation, no look-ahead |
+| P1 | Shared evidence contracts | Pending; source, observed/retrieved time, scope, availability, evidence and uncertainty; do not flatten distinct market/contract semantics |
+| P1 | ResearchBets multimodal extraction | Pending; explicit image processing consent, server-side credential/configuration, schema validation, local OCR fallback, rate and cost limits, real-image regression |
+| P1 | Sports evidence coverage | Pending; validate historical stats, injuries, weather, event identity, source licensing, stale/unknown states; no fake live feed |
+| P2 | Conversational research | Pending; shared read-only research UX after validated data, citations and permission checks |
+| P2 | Evaluation and learning | Pending; permissioned history, calibrated out-of-sample performance, separate observations and verified results |
+
+## Definition of done
+
+A new visitor lands on Bender, chooses any capability, and can get back Home with one tap. Each workspace performs its actual core task without regressions. No dummy values or unsupported market claims. All release gates in the North Star are met, with exact commit and deployment evidence, or the sprint remains open. Current PRs remain reviewable and previous release remains recoverable.
+
+## Non-goals
+
+No new tickers, autonomous execution, unrelated sports features, new apps, duplicate engines, guaranteed edges, fake AI, or speculative monetization. Do not turn Bender into a sports-only platform or replace proven chart logic with a visual mockup. No blanket merging of untested branches.
+
+## Change log
+
+- Dec 3: establish product constitution, neutral parent homepage, market route, compatible market query selection and navigation tests. Deployment and full QA are separate gates.

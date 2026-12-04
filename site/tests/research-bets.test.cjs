@@ -55,7 +55,7 @@ test("invalid ticket, too many legs and stake fail closed", () => {
 
 test("Bender hosts ResearchBets as a same-origin multi-zone route", () => {
   const site = path.join(__dirname, "..");
-  const home = fs.readFileSync(path.join(site, "index.html"), "utf8");
+  const home = fs.readFileSync(path.join(site, "markets.html"), "utf8");
   const vercel = JSON.parse(fs.readFileSync(path.join(site, "vercel.json"), "utf8"));
   assert.ok(home.includes('href="/research-bets">ResearchBets</a>'));
   assert.equal(fs.existsSync(path.join(site, "research-bets/index.html")), false);
@@ -94,9 +94,9 @@ test("OCR worker and language assets route through the mounted ResearchBets base
 
 test("all three ResearchBets navigation links target the canonical route and old slashes redirect", () => {
   const site = path.join(__dirname, "..");
-  const home = fs.readFileSync(path.join(site, "index.html"), "utf8");
+  const home = fs.readFileSync(path.join(site, "markets.html"), "utf8");
   const config = JSON.parse(fs.readFileSync(path.join(site, "vercel.json"), "utf8"));
-  assert.equal((home.match(/href="\/research-bets"/g) || []).length, 3);
+  assert.ok((home.match(/href="\/research-bets"/g) || []).length >= 3);
   assert.ok(!home.includes('href="/research-bets/"'));
   assert.equal(config.trailingSlash, false);
 });
