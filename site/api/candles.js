@@ -1,4 +1,5 @@
-// Read-only market data. BTC via Kraken; SPY via optional Alpaca IEX credentials.
+// Read-only market data. BTC via Kraken; SPY via Yahoo Finance or optional Alpaca IEX.
+const {chartEvidence}=require('../lib/chart-evidence');
 // Never return keys to the browser. No broker trading or account APIs.
 const ALLOWED = new Set(["BTC/USD","SPY"]);
 function completed(r, interval, now) {
@@ -121,9 +122,11 @@ module.exports=async function handler(req,res){
         ?"A fresh SPY 5m/15m chart could not be verified from the public data feeds. Check the exchange market hours."
         :"Not enough completed BTC candles available. Try again shortly."});
     }
+    const observedAt=new Date().toISOString();
+    const evidence=chartEvidence({symbol,interval,source:feed.source,bars:feed.bars,retrievedAt:observedAt});
     res.setHeader("Cache-Control","no-store, max-age=0");
     return res.status(200).json({symbol,interval,source:feed.source,coverage:feed.coverage,
-      observedAt:new Date().toISOString(),lastCandleClosedAt:new Date((feed.bars[feed.bars.length-1].t+interval*60)*1000).toISOString(),candles:feed.bars});
+      observedAt,lastCandleClosedAt:evidence.window.lastCandleClosedAt,candles:feed.bars,evidence});
   }catch(e){
     
     return res.status(502).json({error:"Market prices are unavailable right now. Please try again later."});

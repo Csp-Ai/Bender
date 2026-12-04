@@ -62,6 +62,22 @@ class IntegrityTests(unittest.TestCase):
             self.assertEqual(manifest["matching_contracts"], 1)
             self.assertEqual(audit(root)["venue_coverage"]["us"]["15"]["observed_market_records"], 1)
 
+    def test_requested_dates_distinguish_empty_partial_and_uncollected(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.setup_archive(root)
+            collect_day("us", "2026-11-19", root, session=EmptySession())
+            with self.assertRaises(RuntimeError):
+                collect_day("us", "2026-11-20", root, session=InterruptSession(), limit=1)
+            report = audit(root, from_date="2026-11-18", to_date="2026-11-21")
+            us = report["day_coverage"]["us"]
+            self.assertEqual(us["verified_manifest_days"], ["2026-11-18", "2026-11-19"])
+            self.assertEqual(us["zero_matching_record_days"], ["2026-11-19"])
+            self.assertEqual(us["incomplete_checkpoint_days"], ["2026-11-20"])
+            self.assertEqual(us["missing_manifest_days"], ["2026-11-20", "2026-11-21"])
+            self.assertEqual(report["day_coverage"]["international"]["missing_manifest_days"],
+                             ["2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21"])
+            self.assertEqual(us["query_completeness"], "not_verified")
+
     def test_tampered_normalized_content_is_not_trusted(self):
         with tempfile.TemporaryDirectory() as root:
             location = self.setup_archive(root)

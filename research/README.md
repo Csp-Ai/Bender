@@ -24,3 +24,7 @@ Research venue data must remain partitioned. Never infer real execution prices f
 New archives use **manifest schema v2** and record `page_limit`, terminal-page completeness, raw SHA-256 payloads and normalized JSONL SHA-256. Completed manifests are revalidated on every subsequent call and cannot hide corrupted raw/normalized files. Interrupted days resume from individually hashed page checkpoints; a mismatch raises rather than re-fetching over altered evidence. Earlier v1 manifests are **not** automatically trusted or migrated.
 
 Run `python -m unittest discover -s tests -v` for integrity and interruption regression tests. For a local audit, run `python -m research.coverage --input research-data`; it fails on corrupted or unverified archive inputs. A successful audit is still **not proof all historical contracts were collected**.
+
+## v2 evidence foundation
+
+`python -m research.coverage --input research-data --from-date 2026-11-18 --to-date 2026-11-20` distinguishes verified manifest days, completed queries with zero matching records, incomplete checkpoints, and missing manifests for each venue. A missing manifest does not mean no contracts existed. This is metadata collection coverage, not an official complete archive. BTC/SPY chart endpoints additionally return a versioned evidence object for the sampled candles; that does not prove official settlement or historical executable quotes.
