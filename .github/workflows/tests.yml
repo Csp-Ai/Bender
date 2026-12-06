@@ -23,6 +23,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: JavaScript API and market UI utility tests
         run: node --test site/tests/*.test.cjs
+      - name: Offline hybrid evidence synthesis fixtures
+        run: node --test intelligence/tests/*.test.cjs
       - name: JavaScript syntax checks
         run: |
           node --check site/app.js
