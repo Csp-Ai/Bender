@@ -85,7 +85,7 @@
       <details class="checks-details">
         <summary><span><span class="section-kicker">05 / UNDER THE HOOD</span><strong>See all 8 chart checks</strong></span><span>Show details <span class="details-chevron">⌄</span></span></summary>
         <div class="checks-inner">
-          <div id="votes" class="factor-list"><div class="empty">Checking the chart...</div></div>
+          <p id="market-detail-status">Waiting for verified candles</p><div id="votes" class="factor-list"><div class="empty">Checking the chart...</div></div>
           <div class="levels-mini">
             <div><span>Recent floor</span><strong id="support">...</strong></div>
             <div><span>Recent ceiling</span><strong id="resistance">...</strong></div>
@@ -110,11 +110,13 @@
     </section>
   </main>
 </div>
-<script src="/lib/candle-time.js?v=0.8.0" defer></script>
+<script src="/lib/candle-time.js?v=1" defer></script>
 <script src="/lib/ema.js?v=0.9.1" defer></script>
+<script src="/lib/market-analysis.js?v=1" defer></script>
 <script src="/lib/read-journal.js?v=0.9.3" defer></script>
 <script src="/market-entry.js?v=2" defer></script>
-<script src="/app.js?v=0.9.4" defer></script>
+<script src="/lib/chart-response.js?v=1" defer></script>
+<script src="/app.js?v=0.9.6" defer></script>
 <script src="/lib/quote-safety.js?v=0.9.5" defer></script>
 <script src="/polymarket.js?v=0.9.5" defer></script>
 <script src="/lib/settlement-journal.js?v=0.9.3" defer></script>

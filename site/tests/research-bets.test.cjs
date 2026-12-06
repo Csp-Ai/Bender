@@ -88,7 +88,16 @@ test("OCR worker and language assets route through the mounted ResearchBets base
   const route = vercel.rewrites.find((entry) => entry.source === "/ocr-assets/:path*");
   assert.ok(route, "same-origin OCR asset route exists");
   assert.equal(new URL(route.destination).pathname, "/research-bets/ocr-assets/:path*");
-  assert.equal(new URL(route.destination).origin, "https://research-bets-bender.vercel.app");
+  const preview = path.join(__dirname, "..", "preview-pair.json");
+  let expected = "https://research-bets-bender.vercel.app";
+  if(fs.existsSync(preview)){
+    assert.equal(process.env.VERCEL_ENV, "preview", "a pairing manifest must never pass production builds");
+    const pairing=JSON.parse(fs.readFileSync(preview,"utf8"));
+    assert.match(pairing.sportsOrigin,/^https:\/\/research-bets-[a-z0-9]{9}-[a-z0-9-]+\.vercel\.app$/);
+    assert.match(pairing.sportsCommit,/^[a-f0-9]{40}$/);
+    expected=pairing.sportsOrigin;
+  }
+  assert.ok(vercel.rewrites.every(r=>new URL(r.destination).origin===expected),"all sports rewrites must target the same pinned deployment");
 });
 
 

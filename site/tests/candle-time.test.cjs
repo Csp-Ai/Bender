@@ -30,3 +30,16 @@ test("SPY during regular market hours warns on lag",()=>{
   const info=assess(z("2026-11-18T16:20:00Z")/1000,5,now,true);
   assert.equal(info.status,"DELAYED");
 });
+test("NYSE equity holidays and early closes are closed, not delayed",()=>{
+  const last=z("2026-11-27T17:55:00Z")/1000;
+  assert.equal(assess(last,5,z("2026-11-27T19:00:00Z"),true).status,"MARKET_CLOSED");
+  assert.equal(regularStockHours(z("2026-12-24T17:59:00Z")),true);
+  assert.equal(regularStockHours(z("2026-12-24T18:00:00Z")),false);
+  assert.equal(regularStockHours(z("2026-11-26T16:00:00Z")),false);
+});
+test("unreviewed calendar years stay unknown and the first bar receives its settlement grace",()=>{
+  const previous=z("2026-12-01T20:55:00Z")/1000;
+  assert.equal(assess(previous,5,z("2029-02-01T15:00:00Z"),true).status,"SESSION_UNKNOWN");
+  assert.equal(assess(previous,5,z("2026-12-02T14:35:10Z"),true).status,"SESSION_OPENING");
+  assert.equal(assess(previous,5,z("2026-12-02T14:35:36Z"),true).status,"DELAYED");
+});

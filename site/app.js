@@ -11,6 +11,8 @@
   const timeUtil = window.BenderCandleTime;
   if(!timeUtil||typeof timeUtil.assess!=="function")throw new Error("Candle freshness checks did not load");
   if(!window.BenderEma||typeof window.BenderEma.series!=="function")throw new Error("LFGI moving-average calculations did not load");
+  const marketAnalysis=window.BenderMarketAnalysis;
+  if(!marketAnalysis||typeof marketAnalysis.analyze!=="function")throw new Error("Market analysis did not load");
   const localTime = timestamp => new Date(timestamp).toLocaleString(undefined,{
     month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"
   });
@@ -25,6 +27,7 @@
     const ready=live&&!invalid&&f.status==="FRESH";
     const isDemo=!live;
     const closed=f?.status==="MARKET_CLOSED";
+    const sessionUnknown=f?.status==="SESSION_UNKNOWN", sessionOpening=f?.status==="SESSION_OPENING";
     const stale=live&&(f?.status==="DELAYED"||invalid);
     const quick=document.querySelector(".quick-read");
     if(quick)quick.classList.toggle("is-delayed",stale);
@@ -35,11 +38,16 @@
     let status="CHECKING";
     if(isDemo)status="PRACTICE DATA";
     else if(closed)status="STOCK MARKET CLOSED";
+    else if(sessionUnknown)status="SESSION STATUS UNKNOWN";
+    else if(sessionOpening)status="WAITING FOR SESSION CANDLE";
     else if(stale)status="CHART DELAYED";
     else if(ready)status="LATEST CLOSED CANDLE";
     label.textContent=status;
     const closeLabel=f?.closeMs?localTime(f.closeMs):"Unknown";
-    $("price-explain").textContent="Closed "+closeLabel+(closed?" | Last stock session":stale?" | Not current":"");
+    const readLabel=isDemo?"Practice only":ready?"Verified completed-candle sample":closed?"Historical · last stock session":"Historical · not current";
+    $("price-explain").textContent="Closed "+closeLabel+(closed?" | Last stock session":!ready&&!isDemo?" | Not current":"");
+    $("chart-subtitle").textContent=readLabel+" | "+state.feedName+" | "+state.data.length+" finished candles";
+    $("market-detail-status").textContent=readLabel;
     if(ready||isDemo){
       $("bias").textContent=readableBias(a.bias);
       $("bias").className="stat-value "+dirClass(a.score);
@@ -54,6 +62,8 @@
     const explanation=$("quick-text");
     if(isDemo) explanation.textContent="Practice candles only. Not real market data.";
     else if(closed) explanation.textContent="SPY session closed. Last chart read is historical.";
+    else if(sessionUnknown) explanation.textContent="SPY session hours are not verified for this date. The directional read is hidden.";
+    else if(sessionOpening) explanation.textContent="Waiting for the first completed candle of this SPY session.";
     else if(stale) explanation.textContent="Chart delayed. Older trend scores are hidden until a fresh candle arrives.";
     else explanation.textContent=a.bias==="BULLISH"
       ?"Recent completed candles favor buyers. Chart trend only."
@@ -62,46 +72,9 @@
         :"Recent completed candles show mixed direction. Chart trend only.";
   }
 
-  const emaSeries=(values,span)=>window.BenderEma.series(values,span);
-  function rsi14(values) {
-    let gain=0, loss=0;
-    for(let i=1;i<=14;i++){const d=values[i]-values[i-1];gain+=Math.max(d,0);loss+=Math.max(-d,0);}
-    gain/=14; loss/=14;
-    for(let i=15;i<values.length;i++){const d=values[i]-values[i-1];gain=(gain*13+Math.max(d,0))/14;loss=(loss*13+Math.max(-d,0))/14;}
-    if(gain===0&&loss===0)return 50;
-    if(loss===0)return 100;
-    return 100-100/(1+gain/loss);
-  }
   function analyze(rows) {
-    if (!Array.isArray(rows)||rows.length<210) throw new Error("At least 210 completed candles are required");
-    const c=rows.map(x=>x.c);
-    const e9=emaSeries(c,9),e20=emaSeries(c,20),e50=emaSeries(c,50),e200=emaSeries(c,200);
-    const e12=emaSeries(c,12),e26=emaSeries(c,26);
-    const macd=c.map((_,i)=>e12[i]-e26[i]);
-    const macdSignal=emaSeries(macd,9);
-    const n=c.length-1, last=rows[n], prev=rows[n-1];
-    let numerator=0,denominator=0,volSum=0;
-    for(let i=n-49;i<=n;i++){const r=rows[i];numerator+=((r.h+r.l+r.c)/3)*r.v;denominator+=r.v;}
-    const vwap=denominator>0?numerator/denominator:NaN;
-    for(let i=n-19;i<=n;i++)volSum+=rows[i].v;
-    const volumeAvg=volSum/20;
-    const volumeRatio=volumeAvg>0 ? last.v/volumeAvg : 0;
-    const prior=rows.slice(n-20,n);
-    const resistance=Math.max(...prior.map(x=>x.h)),support=Math.min(...prior.map(x=>x.l));
-    const rsi=rsi14(c);
-    const compare=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)?Math.sign(a-b):0;
-    const votes=[];
-    const vote=(name,dir,why)=>votes.push({name,dir,why});
-    vote("Short-term trend",compare(e9[n],e20[n]),"EMA 9 vs EMA 20");
-    vote("Intermediate trend",compare(last.c,e50[n]),"Price vs EMA 50");
-    vote("Long-term structure",compare(e50[n],e200[n]),"EMA 50 vs EMA 200");
-    vote("Volume-weighted price",compare(last.c,vwap),"Price vs rolling 50-bar VWAP");
-    vote("MACD momentum",compare(macd[n]-macdSignal[n],0),"Histogram " + (macd[n]-macdSignal[n]).toFixed(3));
-    vote("RSI context",rsi>=55&&rsi<=75?1:rsi>=25&&rsi<=45?-1:0,"RSI(14) " + rsi.toFixed(1) + " · extreme readings neutralized");
-    vote("Range breakout",last.c>resistance?1:last.c<support?-1:0,"Prior 20-bar high/low");
-    vote("Volume confirmation",volumeRatio>=1.2?compare(last.c,prev.c):0,"Volume " + volumeRatio.toFixed(2) + "× 20-bar avg");
-    const score=votes.reduce((n,v)=>n+v.dir,0);
-    const bias=score>=4?"BULLISH":score<=-4?"BEARISH":"NEUTRAL";
+    const analysis=marketAnalysis.analyze(rows);
+    const {last}=analysis;
     const warnings=[];
     const time=timeUtil.assess(last.t,state.interval,Date.now(),state.symbol==="SPY");
     const age=time.ageMs/1000;
@@ -109,7 +82,7 @@
     if (time.status==="FUTURE"||time.status==="INVALID") warnings.push("Candle timestamps could not be verified.");
     if (rows.slice(-20).some(x=>x.v===0)) warnings.push("Zero-volume candles can distort indicator readings.");
     if (state.source==="demo") warnings.push("Simulated candles: not real prices, not actionable signals.");
-    return {score,bias,votes,support,resistance,rsi,e9,e20,e50,e200,age,warnings,last};
+    return {...analysis,age,warnings};
   }
   function demo() {
     const count=320,interval=state.interval;
@@ -147,8 +120,10 @@
           const response=await fetch(url,{signal:controller.signal,cache:"no-store"});
           const json=await response.json();
           if(!response.ok)throw new Error(json.error||"Market feed unavailable");
-          rows=json.candles;
-          feedSource=json.source;
+          const checked=window.BenderChartResponse.match(json,{instrument:state.symbol,interval:state.interval});
+          if(!checked)throw new Error("The price evidence did not match the selected market and candle size.");
+          rows=checked.rows;
+          feedSource=checked.evidence.source;
           feedName=json.source==="YAHOO_FINANCE"?"Yahoo Finance SPY candles":json.source==="ALPACA_IEX"?"Alpaca IEX SPY candles":"Kraken BTC spot candles";
         }finally{clearTimeout(timeout);}
       }
@@ -171,14 +146,13 @@
       if(!isAuto)document.title=readableBias(state.analysis.bias)+" | Bender";
     }catch(e){
       if(requestId!==state.requestId)return;
+      clearPriorRead();
       $("data-status").textContent=state.symbol==="SPY"?"SPY FEED UNAVAILABLE":"PRICE FEED UNAVAILABLE";
       $("quick-status").textContent="FEED UNAVAILABLE";
-      if(state.analysis){
-        state.analysis=null;state.data=[];state.lastClosedAt=0;
-        $("bias").textContent="-";$("bias").className="stat-value muted";
-        $("score").textContent="-";$("score").className="stat-value muted";
-        $("price").textContent="-";$("price-explain").textContent="No verified current candle";
-      }
+      $("price-explain").textContent="No verified current candle";
+      $("chart-subtitle").textContent="Feed unavailable. No verified sample is displayed.";
+      $("market-detail-status").textContent="No chart checks available";
+      document.title="Feed unavailable | Bender";
       $("quick-text").textContent="The chart feed did not return a verified update. Bender has hidden the previous signal so it cannot look current.";
       $("error").textContent="Can’t check this chart right now: "+e.message+" Try again, or use Practice (Fake) to explore the layout.";
       $("error").hidden=false;
@@ -326,13 +300,16 @@
     $("spy-handoff").hidden=!spy;
   }
   function clearPriorRead() {
-    state.analysis=null;state.data=[];state.chartMeta=null;state.lastClosedAt=0;state.lastCheckedAt=0;
+    state.analysis=null;state.data=[];state.chartMeta=null;state.lastClosedAt=0;state.lastCheckedAt=0;state.feedName="";state.feedSource="";
     $("bias").textContent="-";$("bias").className="stat-value muted";
     $("quick-status").textContent="Checking chart...";
     $("quick-text").textContent="Waiting for finished price candles to calculate the chart trend.";
     $("score").textContent="-";$("score").className="stat-value muted";
     $("price").textContent="-";$("price-explain").textContent="Checking candle close time";$("chart-pair").textContent=$("pair").value;
     $("chart-subtitle").textContent="Checking the selected market…";
+    $("chart-interval").textContent=$("interval").value+"m";
+    $("updated").textContent="No verified sample yet";
+    $("market-detail-status").textContent="Waiting for verified candles";
     $("support").textContent="-";$("resistance").textContent="-";$("rsi").textContent="-";
     $("votes").replaceChildren();$("brief").replaceChildren();$("warnings").replaceChildren();
     $("chart-tooltip").hidden=true;
