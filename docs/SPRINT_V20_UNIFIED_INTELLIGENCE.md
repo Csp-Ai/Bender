@@ -32,6 +32,8 @@ Verification on the candidate file set: Node 22.23.5 passed 99 site tests and 8 
 
 The fixture milestone is not a completed v2.1 release. Keep the deterministic Evidence Brief operational while closing the gates.
 
+- Dec 6 exact code candidate `0e42d5e139f827ad519f092ab8f19c4c7f27fe0a`: the [protected preview](https://bender-gjulgu64m-christopher-s-ponces-projects.vercel.app/) `dpl_FgbijWoSg2fSqu6BFQqWwv4N6gBF` is READY, passed 99 build tests and returned HTTP 200 for all 13 smoke targets: Home/BTC/SPY/Evidence Brief/sports/ingest, all four candle endpoints, both verified Polymarket discovery intervals, and NFL schedule evidence. The first Git preview built at repository root and returned 404; the validated preview used the exact committed `site/` subtree as Vercel's root, with no project setting or production changes. Independently reran 107 combined JavaScript and 31 Python tests at the exact code SHA; 41 ResearchBets tests passed at its mounted SHA. [GitHub Actions](https://github.com/Csp-Ai/Bender/actions/runs/47604988923) still did not run unit steps. Safari, real model calls and rollout gates remain open. Both production aliases still serve `5c39fd5`.
+
 ## v2.0 historical log
 
 ## Baseline and scope
