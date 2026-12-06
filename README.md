@@ -4,7 +4,7 @@ Built by Chris × Omar. **Bender transforms complex, fragmented information into
 
 **Website:** https://bender-one-nu.vercel.app/
 
-Bender is the parent platform: Bitcoin and SPY market intelligence, plus ResearchBets sports research. Three peer capabilities, one public domain. Read the [North Star](docs/NORTH_STAR.md) and [active v2.0 sprint ledger](docs/SPRINT_V20_UNIFIED_INTELLIGENCE.md) first.
+Bender is the parent platform: Bitcoin and SPY market intelligence, plus ResearchBets sports research. Three peer capabilities, one public domain. Read the [North Star](docs/NORTH_STAR.md) and [active sprint ledger](docs/SPRINT_V20_UNIFIED_INTELLIGENCE.md) first.
 
 ## Architecture
 - `site/index.html`: neutral parent dashboard.

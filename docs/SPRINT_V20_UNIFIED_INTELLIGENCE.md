@@ -1,6 +1,38 @@
-# Bender v2.0 | Unified Intelligence sprint
+# Bender engineering ledger | v2.1 Evidence-Powered Intelligence
 
-Status: ACTIVE, December 3, 2026. Product direction approved by Chris. Read [North Star](NORTH_STAR.md) before any change.
+**Active:** December 6, 2026 UTC. Chris × Omar. The [North Star](NORTH_STAR.md) governs all work. The v2.0 implementation and release history is preserved below.
+
+## Verified baseline
+
+| Component | Current serving commit | Deployment |
+| --- | --- | --- |
+| [Bender public beta](https://benderbtc.vercel.app/) and its [alternate alias](https://bender-one-nu.vercel.app/) | `5c39fd534b4b9844be96d5e4f3239f61d8057ed3` (GitHub main) | `dpl_8dSGvxnE1t2VjqMHBfEjCqwJMGRJ`, READY, previous `dpl_5zKwZeFowGXJVXHzwYHxdEZeUUx7` |
+| ResearchBets mounted zone | `547382353b1162f3697fcf5dc635581c49b87` (its GitHub main) | `dpl_9Buj5LA5KNQGVL6NkPnpsJ7adfug`, READY, previous `dpl_8GqHTmWostmaviCeRGwYVGUGYDGP` |
+| ResearchBets standalone (not Bender's canonical sports entry) | same ResearchBets SHA | `dpl_6hwCPfuxzCoYh9arB4eMy2VKCnpE`, READY |
+
+- Ran the 11-route release smoke from PR #7 against the public beta: Home, market routes, Evidence Brief, mounted sports pages, and all four market candle feeds passed; the NFL schedule correctly reported unavailability and returned provider evidence on one later retry. This is not an all-green smoke run or a confirmed provider root cause. Both BTC discovery intervals returned HTTP 200 with `CONTRACT_VERIFIED` from the Polymarket US endpoint. Physical iPhone URL-to-app handoff is not verified.
+- [PR #7](https://github.com/Csp-Ai/Bender/pull/7) remains draft at `5b4f1d05c82d1cea2b1094502e9356a0790b05b2`, three commits ahead/zero behind. Contains docs and QA only. [Hosted job](https://github.com/Csp-Ai/Bender/actions/runs/47265784108/job/144815935615) failed before running a step; GitHub provides an account-level annotation, not a test failure. Local evidence does not replace this gate absent an explicit owner exception. Separate production Git auto-promotion settings were not verified. Keep #7 reviewable, do not merge while gates are open.
+- Bender drafts #2, #4, and #5 have zero unique commits versus main. ResearchBets #351 matches main; #350 is entirely behind. ResearchBets #347 and #348 have divergent work; evaluate only their unique changes in new branches if needed. Do not blanket merge. ResearchBets exact deployed CI also failed before steps, including its dependency job; an independent `npm audit --package-lock-only --omit=dev` reported no advisories for the production lock at audit time, not a security certification.
+- BTC candles are Kraken spot; SPY is Yahoo Finance with optional Alpaca IEX fallback, potentially delayed, with no exchange holiday/early-close completeness claim. Candles never prove Polymarket settlement. Contract metadata/quotes have independent local coalescing and 429 cooldown; the physical iOS handoff is still an open gate.
+- Sports schedule uses a bounded per-sport cache and cooldown. OCR runs in the browser; extracted text goes to the same-origin parser and originals remain local by default. X-Ray distinguishes user review from verification and currently uses a per-leg payload, not the shared evidence envelope. It has bounded candidate schedule, injury and limited NBA history evidence; independently verified terms, weather, full historical coverage and physical iPhone acceptance remain open. Prior six-leg Chromium proof is recorded in #7 and does not imply live provider enrichment.
+
+## v2.1 delivery and open gates
+
+| Priority | Scope | Current state and decision |
+| --- | --- | --- |
+| P0 | Preserve and verify the beta | Public alias and rollback references above. Before any release: check exact-head hosted CI, candidate preview, provider degradation, rollback route and real [iPhone Safari sign-off](https://github.com/Csp-Ai/Bender/blob/qa/v2-release-readiness/docs/RELEASE_ACCEPTANCE.md). No promotion in this increment. |
+| P0 | Bound candle traffic | Candidate coalesces the four BTC/SPY 5m/15m keys per warm server instance. Five-second success-only reuse preserves source and close timestamps; no browser/CDN caching. A shared 8.5-second deadline releases a stuck flight. This is not a cross-instance/global quota guard. |
+| P0 | Defend evidence provenance | Candidate normalizes strict UTC timestamps, rejects ambiguous/calendar-invalid or future timestamps and impossible observation times, and retains all uncertainty caveats. |
+| P1 | Shared model boundary | Candidate adds an offline-tested, server-only Responses API adapter and deterministic fallback. GPT-6 Luna can only select the order of evidence IDs; no provider-authored facts, figures, URLs or phrases are rendered. No public API route, credentials or paid calls. Fully verified live model, owner-approved budget, authenticated rate/cost controls and instrumentation are open. |
+| P1 | Grounded market intelligence | Reuse the existing chart analysis, not a second engine. Next build a shared deterministic evidence record for trend, opposing signals and watch-next questions, then validate like-for-like BTC/SPY market sessions before presenting it as a unified brief. |
+| P1 | ResearchBets shared intelligence | Reuse the existing validated `ticket_context` envelope for deterministic X-Ray evidence summaries. Do not trigger a model from mount/reload or send raw ticket data to a model. Separate provider-candidate matches from verified market terms. |
+| P2 | Learning and model evaluation | Reuse the [historical research foundation](../research/README.md) and separate brief quality evaluation from predictive calibration. Test citation validity and caveat retention before paid experiments. Canonical archive, verification/licensing, point-in-time joins and validated backtesting remain open. |
+
+Verification on the candidate file set: Node 22.23.5 passed 99 site tests and 8 hybrid boundary tests; Python 3.12 passed 31 tests. Chromium fixture suites passed 5 viewport and 7 fault/recovery scenarios. The hybrid tests made zero provider calls; the Chromium tests used mocked feeds, not physical Safari. The app build test suite remains independent of the server-only adapter.
+
+The fixture milestone is not a completed v2.1 release. Keep the deterministic Evidence Brief operational while closing the gates.
+
+## v2.0 historical log
 
 ## Baseline and scope
 Production Bender v1.2: `5f4dd5df1cd2e0cf87423e0de9361e1f22ad62b3` (Vercel deployment `dpl_5zGPJFB3V1MBv73Sbb2mTjRYLxmx`). ResearchBets mounted v1.3 plus compact review: `0e906062cfd4b3364405f8e2dc047cd3afe6c10a` (integration deployment `dpl_8bhxKwS6oBmfHgqTdUbeRpyW9PGk`). Both are development branches, not merged main. Do not assume a green CI or complete mobile test.
