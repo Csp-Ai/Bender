@@ -59,6 +59,12 @@ async function main() {
         const nav = () => page.getByRole("navigation", { name: "Bender workspaces", exact: true });
         let referenceBox;
         const shellCheck = async (active) => {
+          // Streaming HTML can expose the link before Next's CSS finishes.
+          // Missing CSS still fails; only measure after the checked stylesheet is applied.
+          await page.waitForFunction(() => {
+            const shell = document.querySelector('.bender-shell__nav');
+            return shell && getComputedStyle(shell).display === 'grid';
+          });
           assert.equal(await nav().count(), 1);
           const box = await nav().boundingBox();
           assert.ok(box);
