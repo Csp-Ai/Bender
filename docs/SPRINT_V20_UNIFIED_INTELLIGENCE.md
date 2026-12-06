@@ -134,3 +134,21 @@ protected hosted pairing, and physical iPhone acceptance remain separate.
 - Dec 6 UTC, private device walkthrough: [ResearchBets draft #358](https://github.com/Csp-Ai/ResearchBets/pull/358) pins Bender's [shell PR #11](https://github.com/Csp-Ai/Bender/pull/11) asset source `a2678d32521e54d86ca6590b9990ccaade2d0517` alongside the Sports shell in one protected deployment. The original production two-zone architecture is unchanged. This QA-only branch blocks live feed requests and server writes, and will not expose the walkthrough in production or on another branch. All 846 local tests passed. At 390px Chromium, a real OCR pass over a synthetic slip led to Pulse; old-slip Autopsy and return Home worked on the same origin. Practice is explicitly simulated. This is not live feed or production acceptance. The iPhone walkthrough, live pilot, production routing and hosted CI remain distinct gates. Do not merge the packaging branch into production.
 
 - Dec 6 UTC, ticket privacy and local memory: [ResearchBets draft #359](https://github.com/Csp-Ai/ResearchBets/pull/359) (`f68e43ff51442a802f4ef4c470356d4991b9dcb6`). Legacy Track uses on-device parsing/OCR and sends only the minimum structured data for live matching. Control keeps the old research pipeline fixture-only and routes real slips to canonical Autopsy. Explicit browser-local Autopsy saves retain unverified user marks and selected terms, never raw OCR, payout, or verified grades. A mounted 390px Chromium walkthrough verified local Track, real OCR of a synthetic slip, and reopening its saved Autopsy after clearing the working draft. The production branches were not advanced. The scoped device-only pairing in #358 is still distinct from live feed and physical Safari acceptance.
+
+### Consolidated release candidates
+
+The Bender integration combines the reviewed market evidence work (#8 through
+#11) with the unique smoke harness and Safari checklist from #7. For Sports,
+the parallel ResearchBets integration preserves the complete #352–#357 and
+#359 stack. The old Copilot and X-Ray branches (#347/#348) are not release
+inputs: #347 expands the pilot and introduces an eager market request, and
+#348 has divergent intake logic that transmits extracted text, superseded by
+the on-device path. #358 remains a separate protected QA lane, never a
+production merge input.
+
+These are non-production bases with a single release pull request per repo.
+Keep both mains and Vercel aliases unchanged until the exact candidate passes
+the physical iPhone walkthrough, real NFL receiving-yard comparison, hosted
+checks, and a coordinated protected mount review. The offline walkthrough
+cannot satisfy a live-feed or deployment gate. Document both exact production
+commits and rollback targets before either release merge.

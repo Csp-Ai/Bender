@@ -37,3 +37,10 @@ intake, Pulse, old-slip intake and return home. At 320, 390, 768 and 1280 CSS
 pixels it checks active state, one-line 44px tabs, no horizontal page overflow,
 and the exact links. No live provider or real slip is used. This is not hosted
 preview routing validation or physical Safari acceptance.
+
+## Public release smoke check
+
+From the repository root, run `node site/qa/release-smoke.cjs [deployment URL]`.
+This makes one bounded read-only pass through release routes and provider
+evidence. Degradation exits nonzero. Do not use this live-data script to
+certify the offline device walkthrough. See [release acceptance](../../docs/RELEASE_ACCEPTANCE.md).
