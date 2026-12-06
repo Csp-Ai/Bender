@@ -190,7 +190,7 @@
   .mobile-jump-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:sticky;top:0;z-index:20;gap:4px;padding:7px 14px;background:#0d1729;border-bottom:1px solid #263951}
   .mobile-jump-nav a{display:flex;align-items:center;justify-content:center;min-height:39px;padding:7px 5px;font-size:11px;font-weight:800;border-radius:7px;color:#a9bdd5;border:1px solid transparent}
   .mobile-jump-nav a.is-active{background:#123761;color:#fff;border-color:#31669c}
-  #poly-panel,#chart-section,#history{scroll-margin-top:64px}
+  #quick-read,#poly-panel,#chart-section,#history{scroll-margin-top:64px}
   .workspace{padding-top:14px}
   .workspace-header{display:block;margin-bottom:13px}
   .workspace-header>div:first-child{display:none}
@@ -248,6 +248,5 @@
  .mobile-jump-nav a,.timeframe-button{transition:none}
 }
 
-/* Research Bets as fourth mobile destination without obscuring existing live/chart controls. */
-@media(max-width:850px){.mobile-jump-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.mobile-jump-nav a{font-size:10px;line-height:1.35;text-align:center}}
-@media(max-width:370px){.mobile-jump-nav{padding:6px 7px;gap:2px}.mobile-jump-nav a{font-size:9px;padding:6px 2px}}
+
+@media (max-width:850px) { .chart-sidebar { display:none; } }

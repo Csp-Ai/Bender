@@ -17,3 +17,20 @@ test("market route selects only supported market values before chart engine init
  vm.runInNewContext(read("market-entry.js"),{URLSearchParams,location:{search:query,hash:""},document:{getElementById:()=>pair,querySelectorAll:()=>[]}});assert.equal(pair.value,want);
  }
 });
+
+test("one Bender shell and the same peer workspace tabs on every parent surface",()=>{
+ const expected=[["/","Home"],["/markets.html?market=BTC","BTC"],["/markets.html?market=SPY","SPY"],["/research-bets","Sports"]];
+ for(const route of ["index.html","markets.html","intelligence.html"]){
+  const h=read(route);
+  const header=h.match(/<header class="bender-shell">[\s\S]*?<\/header>/g);
+  assert.equal(header?.length,1,route);
+  assert.ok(h.indexOf(header[0])<h.indexOf("<main"),route);
+  assert.match(header[0],/CHRIS × OMAR/);
+  const nav=header[0].match(/<nav[\s\S]*?<\/nav>/)[0];
+  const links=[...nav.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([,href,label])=>[href,label]);
+  assert.deepEqual(links,expected,route);
+  assert.match(h,/href="\/bender-shell\.css\?v=1"/);
+ }
+ assert.match(read("bender-shell.css"),/white-space: nowrap/);
+ assert.match(read("bender-shell.css"),/min-height: 44px/);
+});
