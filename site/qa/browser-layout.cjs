@@ -1,6 +1,7 @@
 "use strict";
 const {chromium}=require("playwright");
 const fs=require("node:fs"),http=require("node:http"),path=require("node:path"),assert=require("node:assert/strict");
+const {chartEvidence}=require("../lib/chart-evidence");
 const ROOT=path.join(__dirname,"..");
 const mime={".html":"text/html",".js":"application/javascript",".css":"text/css"};
 const now=()=>Date.now();
@@ -11,7 +12,8 @@ const candle=(mins,symbol="BTC/USD")=>{
     const c=(symbol==="SPY"?650:56000)+(i*.037)+Math.sin(i/11)*2.5;
     return {t,o:c-.42,h:c+1.35,l:c-1.38,c,v:25+(i%8)*3};
   });
-  return {symbol,interval:mins,source:symbol==="SPY"?"YAHOO_FINANCE":"KRAKEN",coverage:"Test fixture; not exchange data",observedAt:new Date().toISOString(),lastCandleClosedAt:new Date(at).toISOString(),candles:bars};
+  const source=symbol==="SPY"?"YAHOO_FINANCE":"KRAKEN",observedAt=new Date().toISOString();
+  return {symbol,interval:mins,source,coverage:"Test fixture; not exchange data",observedAt,lastCandleClosedAt:new Date(at).toISOString(),candles:bars,evidence:chartEvidence({symbol,interval:mins,source,bars,retrievedAt:observedAt})};
 };
 const contract=(mins)=>{
  const ms=mins*60000,started=Math.floor(Date.now()/ms)*ms;
@@ -33,7 +35,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
 async function main(){
  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
  const base="http://127.0.0.1:"+server.address().port;
- const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
+ const browser=await chromium.launch({headless:true,args:["--no-sandbox"],executablePath:process.env.BENDER_QA_CHROMIUM || undefined});
  let failures=0;
  const samples=[];
  for(const viewport of [{width:320,height:568},{width:375,height:812},{width:390,height:844},{width:768,height:1024},{width:1280,height:800}]){

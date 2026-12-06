@@ -20,3 +20,7 @@ Test scripts assert on the DOM. The API payloads are deterministic fixtures, *no
 The layout script can write an optional debug screenshot to `/tmp/bender-375.png`. Any test failure exits nonzero. A failed browser installation or missing system library is an environment limitation, not proof the site passed.
 
 These checks are **not** a sustained concurrency/load test. For market feed capacity or provider rate limits, use explicit rate-limited staging tests and provider permissions rather than hammering third-party APIs.
+
+To run the same fixture suite against a preinstalled compatible Chromium instead of the default Playwright browser, set `BENDER_QA_CHROMIUM` to its executable path. The production runtime does not read this option.
+
+The outage checks exercise a refresh without changing instrument, verify that the old canvas and indicators are removed, and reject a BTC response to a SPY request. The Evidence Brief checks that the same mismatch also yields no observations in the brief. Calendar tests cover the reviewed 2026–2028 NYSE core schedule, including a holiday and early close. Scheduled hours do not prove an unscheduled halt or data completeness.
