@@ -8,3 +8,19 @@ test("SPY does not infer continuous missing slots",()=>{const r=reason({...chart
 test("sports empty list is observed but not complete, stale list is unavailable",()=>{const x={schemaVersion:1,kind:"sports_schedule",instrument:"NFL",source:"The Odds API",status:"observed",retrievedAt,mode:"cache",window:{sampleCount:0}};assert.equal(reason(x,now).status,"observed");assert.equal(reason(x,now+16*60000).status,"unavailable");});
 test("screenshot extraction never becomes verified ticket terms",()=>{const r=reason({schemaVersion:1,kind:"ticket_extraction",source:"ResearchBets text parser",status:"unreviewed",retrievedAt,window:{sampleCount:6}},now);assert.equal(r.status,"unreviewed");assert.ok(r.gaps.some(x=>x.code==="REVIEW"));});
 test("ticket context preserves unavailable legs and stale injuries",()=>{const r=reason({schemaVersion:1,kind:"ticket_context",legs:[{observations:[{kind:"sports_injury",status:"observed",source:"SportsDataIO",retrievedAt,observedAt:"2026-12-01T12:00:00Z"}]},{observations:[]}]},now);assert.equal(r.facts.length,1);assert.ok(r.gaps.some(x=>x.code==="STALE_INJURY"));assert.ok(r.gaps.some(x=>x.code==="SPORTS_HISTORY"));assert.equal(r.probability,null);});
+test("utc evidence fails closed on permissive date parsing and malformed source keys",()=>{
+ const malformed=["2026-11-31T19:00:00Z","2026-12-03 19:59:00 UTC","Thu, 03 Dec 2026 19:59:00 GMT (extra text)"];
+ for(const t of malformed) {
+  assert.equal(reason({...chart,retrievedAt:t},now).status,"unavailable");
+  assert.equal(reason({...chart,window:{...chart.window,lastCandleClosedAt:t}},now).status,"unavailable");
+ }
+ for(const instrument of ["__proto__","constructor","toString"])assert.equal(reason({...chart,instrument},now).status,"unavailable");
+ const verified=reason(chart,now);
+ assert.equal(verified.facts[0].retrievedAt,"2026-12-03T19:59:00.000Z");
+ assert.match(verified.facts[1].text,/2026-12-03T19:55:00\.000Z/);
+});
+test("injury observation cannot be newer than the retrieval that vouches for it",()=>{
+ const r=reason({schemaVersion:1,kind:"ticket_context",legs:[{observations:[{kind:"sports_injury",status:"observed",source:"SportsDataIO",retrievedAt,observedAt:"2026-12-03T19:59:10Z"}]}]},now);
+ assert.equal(r.status,"unavailable");
+ assert.ok(r.gaps.some(x=>x.code==="SPORTS_INJURY"));
+});

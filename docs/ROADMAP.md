@@ -1,6 +1,6 @@
 # Bender roadmap
 
-**Current sprint:** [v2.0 Unified Intelligence](SPRINT_V20_UNIFIED_INTELLIGENCE.md). All decisions are governed by the [North Star](NORTH_STAR.md). The sections below preserve the historical sprint record; checked items indicate implementation at that time, not current end-to-end validation. Use the active ledger for pending work, release status and priorities.
+**Current sprint:** [v2.1 Evidence-Powered Intelligence](SPRINT_V20_UNIFIED_INTELLIGENCE.md). All decisions are governed by the [North Star](NORTH_STAR.md). The sections below preserve the historical sprint record; checked items indicate implementation at that time, not current end-to-end validation. Use the active ledger for pending work, release status and priorities.
 
 
 ## Shipped
