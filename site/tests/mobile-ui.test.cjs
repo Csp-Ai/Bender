@@ -22,7 +22,7 @@ function boot(){
   const select=element({value:"5"}),source=element({value:"live"}),toggle=element(),field=element();
   toggle.setAttribute("aria-expanded","false");
   const five=element({dataset:{interval:"5"}}),fifteen=element({dataset:{interval:"15"}});
-  const links=["#poly-panel","#chart-section","#history"].map(href=>{
+  const links=["#quick-read","#chart-section","#history"].map(href=>{
     const e=element();e.setAttribute("href",href);return e;
   });
   const nav={querySelectorAll:()=>links};
@@ -62,7 +62,7 @@ test("source mode is collapsible without losing the underlying real/demo selecto
   ui.toggle.dispatchEvent({type:"click"});
   assert.equal(ui.toggle.getAttribute("aria-expanded"),"false");
 });
-test("mobile navigation exposes Live, Chart, Past Reads with accessible active location",()=>{
+test("mobile navigation exposes Quick read, Chart, Past Reads with accessible active location",()=>{
   const ui=boot();
   assert.equal(ui.links[0].getAttribute("aria-current"),"location");
   ui.location.hash="#history";

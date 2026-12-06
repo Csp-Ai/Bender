@@ -36,7 +36,7 @@
     modeField.classList.toggle("is-expanded",!isOpen);
   });
   function markSection(){
-    const selected=location.hash||"#poly-panel";
+    const selected=location.hash||"#quick-read";
     for(const link of nav.querySelectorAll("a")){
       const active=link.getAttribute("href")===selected;
       link.classList.toggle("is-active",active);
